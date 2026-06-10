@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Sociology Notes</title>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    font-family:Arial,sans-serif;
+}
+
+#box{
+    width:500px;
+    max-width:90%;
+    padding:40px;
+    text-align:center;
+    border:5px solid #ff0000;
+    background:#ff0000;
+    transition:all 0.5s ease;
+}
+
+#msg{
+    font-size:28px;
+    font-weight:bold;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div id="box">
+    <div id="msg">
+        YOUR PHONE CAN'T SUPPORT THIS LINK
+    </div>
+</div>
+
+<script>
+const colors = ["#ff0000", "#ffffff", "#000000"];
+let index = 0;
+
+const box = document.getElementById("box");
+const msg = document.getElementById("msg");
+
+setInterval(() => {
+    const color = colors[index];
+
+    box.style.background = color;
+    box.style.borderColor = color;
+
+    if(color === "#ffffff"){
+        msg.style.color = "red";
+    } else {
+        msg.style.color = "white";
+    }
+
+    index = (index + 1) % colors.length;
+}, 500);
+</script>
+
+</body>
+</html>
